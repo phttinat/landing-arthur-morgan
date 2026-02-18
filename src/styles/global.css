@@ -17,6 +17,10 @@
 }
 
 /* ─── Base ─── */
+html, body {
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--theme-bg);
   color: var(--theme-text);
@@ -58,8 +62,9 @@ body {
 /* ─── Hero glow ─── */
 .hero-glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
+  width: 400px;
+  height: 400px;
+  max-width: 80vw;
   background: radial-gradient(circle, var(--theme-glow) 0%, transparent 70%);
   filter: blur(80px);
   opacity: 0.6;
@@ -195,4 +200,38 @@ a:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--theme-primary-rgb), 0.4);
   color: #0d0906;
+}
+
+/* ─── Hero Image ─── */
+.hero-image-container {
+  position: relative;
+  width: 200px !important;
+  height: 200px !important;
+  max-width: 200px !important;
+  max-height: 200px !important;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  box-shadow:
+    0 0 30px rgba(var(--theme-primary-rgb), 0.4);
+  animation: float 6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.hero-image {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--theme-bg);
+}
+
+@media (min-width: 1024px) {
+  .hero-image-container {
+    width: 280px !important;
+    height: 280px !important;
+    max-width: 280px !important;
+    max-height: 280px !important;
+  }
 }

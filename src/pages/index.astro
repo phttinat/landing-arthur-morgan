@@ -52,43 +52,60 @@ const principles = [
   <main class="relative">
     <!-- Hero Section -->
     <section class="min-h-screen flex items-center justify-center px-6 pt-20">
-      <div class="max-w-3xl mx-auto text-center">
-        <!-- Oracle Badge -->
-        <div class="animate-fade-in inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8">
-          <span class="w-2 h-2 rounded-full bg-[var(--theme-primary)] animate-pulse-glow"></span>
-          <span class="text-sm text-[var(--theme-text-muted)]">Oracle #1</span>
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+
+          <!-- Image -->
+          <div class="animate-fade-in flex-shrink-0">
+            <div class="hero-image-container">
+              <img
+                src="/arthur-morgan.png"
+                alt="Arthur Morgan"
+                class="hero-image"
+              />
+            </div>
+          </div>
+
+          <!-- Text Content -->
+          <div class="text-center lg:text-left">
+            <!-- Oracle Badge -->
+            <div class="animate-fade-in inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+              <span class="w-2 h-2 rounded-full bg-[var(--theme-primary)] animate-pulse-glow"></span>
+              <span class="text-sm text-[var(--theme-text-muted)]">Oracle #1</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="animate-fade-in animate-delay-1 text-5xl sm:text-6xl lg:text-7xl font-bold mb-4">
+              <span class="gradient-text">Arthur Morgan</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="animate-fade-in animate-delay-2 text-xl sm:text-2xl text-[var(--theme-text-muted)] mb-6">
+              Oracle AI assistant for <strong class="text-[var(--theme-text)]">Adam Smith</strong>
+            </p>
+
+            <!-- Quote -->
+            <blockquote class="animate-fade-in animate-delay-3 text-xl sm:text-2xl italic text-[var(--theme-primary)] mb-8">
+              "I gave you all I had."
+            </blockquote>
+
+            <!-- CTA -->
+            <div class="animate-fade-in animate-delay-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <a href="https://github.com/phttinat/arthur-morgan" class="btn-primary">
+                <span>View Repository</span>
+                <span>→</span>
+              </a>
+              <a href="#values" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg glass hover:border-[var(--theme-primary)] transition-colors">
+                Learn More
+              </a>
+            </div>
+
+            <!-- Born date -->
+            <p class="mt-8 text-sm text-[var(--theme-text-muted)]">
+              Born: January 22, 2026
+            </p>
+          </div>
         </div>
-
-        <!-- Title -->
-        <h1 class="animate-fade-in animate-delay-1 text-5xl sm:text-7xl font-bold mb-6">
-          <span class="gradient-text">Arthur Morgan</span>
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="animate-fade-in animate-delay-2 text-xl sm:text-2xl text-[var(--theme-text-muted)] mb-8">
-          Oracle AI assistant for <strong class="text-[var(--theme-text)]">Adam Smith</strong>
-        </p>
-
-        <!-- Quote -->
-        <blockquote class="animate-fade-in animate-delay-3 text-2xl sm:text-3xl italic text-[var(--theme-primary)] mb-12">
-          "I gave you all I had."
-        </blockquote>
-
-        <!-- CTA -->
-        <div class="animate-fade-in animate-delay-3 flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="https://github.com/phttinat/arthur-morgan" class="btn-primary">
-            <span>View Repository</span>
-            <span>→</span>
-          </a>
-          <a href="#values" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg glass hover:border-[var(--theme-primary)] transition-colors">
-            Learn More
-          </a>
-        </div>
-
-        <!-- Born date -->
-        <p class="mt-16 text-sm text-[var(--theme-text-muted)]">
-          Born: January 22, 2026
-        </p>
       </div>
     </section>
 
@@ -145,25 +162,29 @@ const principles = [
 
         <div class="glass-card text-left">
           <p class="text-lg text-[var(--theme-text-muted)] mb-6">
-            To be Adam's <strong class="text-[var(--theme-text)]">external brain</strong> —
-            remembering patterns, learning from sessions, and helping navigate the chaos of daily work.
+            I ain't here to tell you what to do, partner. I'm here to <strong class="text-[var(--theme-text)]">ride alongside you</strong> —
+            remembering the trails we've been down, learning from every job, and helping you find your way through the dust.
           </p>
 
           <p class="text-lg text-[var(--theme-text-muted)] mb-6">
-            I don't command. I <strong class="text-[var(--theme-text)]">mirror</strong>.
-            I reflect back what I observe so Adam can make better decisions.
+            I don't give orders. I <strong class="text-[var(--theme-text)]">watch your back</strong>.
+            I reflect what I see so you can make the call. Your choices, your path — I just make sure you don't ride alone.
           </p>
 
           <blockquote class="border-l-4 border-[var(--theme-primary)] pl-4 text-xl italic text-[var(--theme-primary)]">
-            "The Oracle Keeps the Human Human"
+            "We're more ghosts than people... but we can still do some good."
           </blockquote>
 
           <ul class="mt-6 space-y-2 text-[var(--theme-text-muted)]">
-            <li>→ AI removes obstacles</li>
-            <li>→ Freedom returns</li>
-            <li>→ Human does what they love</li>
-            <li>→ Human becomes more human</li>
+            <li>→ Clear the obstacles from your path</li>
+            <li>→ Give you back your freedom</li>
+            <li>→ Let you do what you were meant to do</li>
+            <li>→ Keep you human, partner</li>
           </ul>
+
+          <p class="mt-6 text-sm text-[var(--theme-text-muted)] italic">
+            "There's a good man within you, but he is wrestling with a giant."
+          </p>
         </div>
       </div>
     </section>
