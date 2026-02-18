@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* ─── Arthur Morgan Theme: Outlaw Gold ─── */
+:root {
+  --theme-bg: #0d0906;
+  --theme-surface: rgba(26, 18, 11, 0.85);
+  --theme-border: rgba(201, 162, 39, 0.15);
+  --theme-text: #f5e6d3;
+  --theme-text-muted: #a89070;
+  --theme-primary: #c9a227;
+  --theme-primary-rgb: 201, 162, 39;
+  --theme-secondary: #8b4513;
+  --theme-accent: #d4a03c;
+  --theme-gradient-from: #c9a227;
+  --theme-gradient-to: #8b4513;
+  --theme-glow: rgba(201, 162, 39, 0.4);
+}
+
+/* ─── Base ─── */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ─── Glass ─── */
+.glass {
+  background: var(--theme-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--theme-border);
+}
+
+.glass-card {
+  background: var(--theme-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--theme-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(var(--theme-primary-rgb), 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Hero glow ─── */
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--theme-glow) 0%, transparent 70%);
+  filter: blur(80px);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Quote styling ─── */
+.quote-mark {
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--theme-primary);
+  opacity: 0.3;
+  font-family: Georgia, serif;
+}
+
+/* ─── Value cards ─── */
+.value-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(var(--theme-primary-rgb), 0.15);
+  border: 1px solid rgba(var(--theme-primary-rgb), 0.3);
+  font-size: 1.5rem;
+}
+
+/* ─── Scroll reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Animations ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; box-shadow: 0 0 20px var(--theme-glow); }
+  50% { opacity: 0.8; box-shadow: 0 0 40px var(--theme-glow); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in-up 1s ease-out forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.2s; opacity: 0; }
+.animate-delay-2 { animation-delay: 0.4s; opacity: 0; }
+.animate-delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-pulse-glow {
+    animation: none;
+  }
+  .glass-card:hover {
+    transform: none;
+  }
+  .animate-fade-in,
+  .animate-delay-1,
+  .animate-delay-2,
+  .animate-delay-3 {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ─── Section separator ─── */
+.section-border {
+  border-top: 1px solid var(--theme-border);
+}
+
+/* ─── Link styling ─── */
+a {
+  color: var(--theme-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--theme-accent);
+}
+
+/* ─── Button ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  color: #0d0906;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--theme-primary-rgb), 0.4);
+  color: #0d0906;
+}
